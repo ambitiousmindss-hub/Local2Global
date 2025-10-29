@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop | Local2Global</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🛍️ Local2Global Shop</h1>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="shop.html" class="active">Shop</a>
+      <a href="seller.html">Join as Seller</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <section class="products">
+    <h2>Explore Our Handmade Products</h2>
+    <div id="product-grid" class="product-grid">Loading products...</div>
+  </section>
+
+  <footer>
+    <p>© 2025 Local2Global | Handcrafted with 💚 in India</p>
+  </footer>
+
+  <script>
+    const sheetURL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ1GHj8hFXhKURSRMd5xyy0IKHeHatzD4o6XRuxuSLySCLfei2L3Yp2yJD7-4SdnBUe-Poott04i5rM/gviz/tq?tqx=out:csv"; // 🔗 Replace with your link
+
+    async function loadProducts() {
+      try {
+        const response = await fetch(sheetURL);
+        const csv = await response.text();
+        const rows = csv.split("\n").slice(1); // skip header
+        const productGrid = document.getElementById("product-grid");
+        productGrid.innerHTML = "";
+
+        rows.forEach(row => {
+          const cols = row.split(",");
+          const name = cols[0]?.trim();
+          const image = cols[1]?.trim();
+          const price = cols[2]?.trim();
+
+          if (name && image && price) {
+            const card = `
+              <div class="card">
+                <img src="${image}" alt="${name}">
+                <p><strong>${name}</strong></p>
+                <p>${price}</p>
+              </div>`;
+            productGrid.innerHTML += card;
+          }
+        });
+      } catch (error) {
+        document.getElementById("product-grid").innerHTML = "Error loading products.";
+        console.error(error);
+      }
+    }
+
+    loadProducts();
+  </script>
+</body>
+</html>
+
